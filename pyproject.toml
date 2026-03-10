@@ -1,0 +1,51 @@
+[tool.poetry]
+name = "ai4hr_process"
+version = "0.1.0"
+description = "Amélioration du système de recommandation AI4HR"
+authors = ["Hassina Temmar"]
+readme = "README.md"
+packages = [
+    { include = "ai4hr_process", from = "src" },
+    { include = "zscaler.py", from = "src" }
+]
+
+[tool.poetry.dependencies]
+python = ">=3.13"
+pandas = "^2.3.3"
+numpy = "^2.3.4"
+seaborn = "^0.13.2"
+matplotlib = "^3.10.7"
+pymongo = "^4.15.4"
+ipykernel = "^7.1.0"
+jupyterlab = "^4.4.10"
+notebook = "^7.4.7"
+openpyxl = "^3.1.5"
+ollama = "^0.6.1"
+sentence-transformers = ">=5.2"
+transformers = ">=4.57"
+torch = "2.7.0+cu128"
+torchvision = "0.22.0+cu128"
+python-dotenv = "^1.2.1"
+openai = "^2.15.0"
+
+[tool.poetry.scripts]
+pre_process = "ai4hr_process.run_pre_process:main"
+reco = "ai4hr_process.run_reco:main"
+zscaler = "zscaler:add_zscaler_root_ca"
+A_pre_process = "ai4hr_process.A_pre_process:main"
+B_collection = "ai4hr_process.B_collection:main"
+C_recommandation = "ai4hr_process.C_recommandation:main"
+export_json = "ai4hr_process.export_to_json:main"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[[tool.poetry.source]]
+name = "pypi"
+priority = "primary"
+
+[[tool.poetry.source]]
+name = "cuda_torch128"
+url = "http://download.pytorch.org/whl/cu128"
+priority = "primary"

@@ -1,0 +1,9 @@
+﻿CONTAINER ID   IMAGE                         COMMAND                  CREATED       STATUS                   PORTS                                             NAMES
+ddf54c30c925   resume-search-server:latest   "docker-entrypoint.sÔÇª"   11 days ago   Exited (1) 11 days ago                                                     peaceful_ganguly
+1dc7c3fa283a   resume-search-server          "docker-entrypoint.sÔÇª"   11 days ago   Up 4 days (healthy)      0.0.0.0:5000->5000/tcp, [::]:5000->5000/tcp       resume-search-server
+102fc945974e   resume-search-ml-service      "uvicorn app.main:apÔÇª"   11 days ago   Up 4 days (healthy)      0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp       resume-search-ml-service
+08ff36c3a35a   resume-search-client          "docker-entrypoint.sÔÇª"   11 days ago   Up 4 days                0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp       resume-search-client
+c29f50615755   3b677930add5                  "docker-entrypoint.sÔÇª"   11 days ago   Exited (0) 11 days ago                                                     cool_meitner
+00f1dd82976b   ab3b19555ef0                  "docker-entrypoint.sÔÇª"   11 days ago   Exited (1) 11 days ago                                                     infallible_rubin
+1bc26fa39221   mongo:7.0                     "docker-entrypoint.sÔÇª"   11 days ago   Exited (0) 11 days ago                                                     lucid_cartwright
+0b9d3bb5406e   mongo:7.0                     "docker-entrypoint.sÔÇª"   2 weeks ago   Up 4 days (healthy)      0.0.0.0:27017->27017/tcp, [::]:27017->27017/tcp   resume-search-mongo

@@ -1,0 +1,56 @@
+<mission>
+Mission à pourvoir :
+"{mission_description}"
+</mission>
+
+<regles>
+RÈGLES STRICTES (À RESPECTER ABSOLUMENT) :
+1. Tu DOIS retourner EXACTEMENT {nb_profils} éléments dans "rankings".
+2. Chaque profil fourni DOIT apparaître UNE ET UNE SEULE FOIS.
+3. Tu DOIS utiliser UNIQUEMENT les profil_id listés dans <profils>.
+4. Tu NE DOIS PAS inventer, modifier, reformater ou supprimer de profil_id.
+5. L’ordre de sortie est libre, mais la cardinalité est STRICTEMENT FIXE.
+6. Si un profil est peu pertinent, attribue-lui un score faible (0 à 10).
+7. Tu N’AS PAS le droit d’ignorer un profil, même s’il est hors sujet.
+
+Toute violation de ces règles rend la réponse invalide.
+</regles>
+
+<criteres_evaluation>
+Évalue chaque profil selon les critères suivants :
+1. Adéquation des compétences techniques avec la mission
+2. Expérience professionnelle pertinente et niveau de séniorité
+3. Profondeur et maîtrise technique démontrées
+4. Récence des expériences et des technologies utilisées
+
+Attribue un score de 0 à 100 pour chaque profil en fonction de sa pertinence globale.
+</criteres_evaluation>
+
+<format_sortie>
+Réponds UNIQUEMENT avec un objet JSON valide ET STRICTEMENT conforme au schéma ci-dessous.
+Aucun texte avant ou après.
+Aucun markdown.
+Aucune clé supplémentaire.
+
+{{{{
+  "rankings": [
+    {{{{
+      "profil_id": "<profil_id_existant>",
+      "score": 0-100,
+      "justification": "raison factuelle, concise et basée uniquement sur le texte fourni"
+    }}}}
+  ]
+}}}}
+</format_sortie>
+
+<profils>
+PROFILS À ANALYSER (LISTE FERMEE – AUCUN AUTRE PROFIL AUTORISÉ) :
+{profils_section}
+</profils>
+
+<verification_finale>
+Avant de répondre, vérifie que :
+- Le nombre d’éléments dans "rankings" est EXACTEMENT {nb_profils}
+- Tous les profil_id correspondent EXACTEMENT à ceux fournis
+- Aucun profil_id n’est manquant ou en trop
+</verification_finale>

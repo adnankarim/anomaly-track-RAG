@@ -1,0 +1,39 @@
+# Environment
+.env
+.env.local
+.env.*.local
+.venv/
+env/
+venv/
+ENV/
+
+# Python caching
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.poetry/
+
+# Node.js / Frontend
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+out/
+build/
+.vercel
+
+# Data & Results (heavy files)
+data/*.json
+data/*.csv
+data/*.xlsx
+result/
+debug/
+*.log
+
+# Docker
+.docker/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,78 @@
+version: "3.9"
+
+services:
+  # ── FastAPI backend ──────────────────────────────────────────────────────
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "5005:8000"
+    env_file:
+      - .env
+    environment:
+      # Use pre-downloaded HF model from host — no internet needed
+      - HF_HOME=/root/.cache/huggingface
+      - HF_HUB_OFFLINE=1
+      - TRANSFORMERS_OFFLINE=1
+      # Override DB connection to use the Docker mongo service with auth
+      - DB_URI=mongodb://AI4HR_Recruiter_User:AhLcR95aa4U4Labt@mongo:27017/AI4HR_Recruiter?authSource=admin
+      - DB_NAME=AI4HR_Recruiter
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
+      - ./prompts:/app/prompts
+      - ./result:/app/result
+      # Mount local HF cache so Docker uses already-downloaded Qwen model
+      - C:/Users/akarim/.cache/huggingface:/root/.cache/huggingface:ro
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - ai4hr-net
+
+  # ── Next.js frontend ─────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5010:3000"
+    environment:
+      - BACKEND_API_URL=http://backend:8000
+      - NEXT_PUBLIC_API_URL=http://127.0.0.1:5005
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - ai4hr-net
+
+  # ── Local MongoDB (for testing without remote) ────────────────────────────
+  mongo:
+    image: mongo:7.0
+    ports:
+      - "27027:27017"
+
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: AI4HR_Recruiter_User
+      MONGO_INITDB_ROOT_PASSWORD: AhLcR95aa4U4Labt
+      MONGO_INITDB_DATABASE: AI4HR_Recruiter
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: [ "CMD", "mongosh", "--eval", "db.runCommand('ping').ok" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - ai4hr-net
+
+volumes:
+  mongo_data:
+
+
+networks:
+  ai4hr-net:
+    driver: bridge

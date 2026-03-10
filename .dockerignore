@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+*.pyc
+.env
+node_modules/
+frontend/node_modules/
+frontend/.next/
+.git/
+*.log
+data/export/
+data/debug/
+result/
+debug/
